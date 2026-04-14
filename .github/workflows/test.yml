@@ -22,6 +22,13 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      # The upstream package-lock.json from haven1network/contracts-core-bug-bounty
+      # ships only the ARM64 native binding for solidity-analyzer; install the
+      # x64 binding explicitly here so this workflow runs cleanly on the
+      # standard ubuntu-latest x64 runner.
+      - name: Install x64 native bindings
+        run: npm install --no-audit --no-fund --no-save @nomicfoundation/solidity-analyzer-linux-x64-gnu
+
       - name: Compile contracts
         run: npx hardhat compile
 
